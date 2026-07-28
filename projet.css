@@ -1,0 +1,300 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100% ;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background:  #0f172a;
+}
+
+.animated{
+    transform: translateY(30px);
+    opacity:0;
+    animation:slide-in 1s ease forwards ;
+    animation-delay: 1s;
+}
+
+@keyframes slide-in{
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.logo{
+    font-size: 25px;
+    font-weight: 600;
+    color: orange;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navbar a{
+    font-size: 20px;
+    text-decoration:none;
+    font-weight: 500;
+    margin-left: 35px;
+    border-bottom: 2px solid transparent;
+    color: white;
+    transition: .5s;
+}
+
+.navbar a:hover,
+.navbar a.active{
+    border-color: darkorange;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color: white;
+}
+
+.container{
+    width: 90%;
+    max-width: 1200px;
+    margin:  auto;
+
+}
+
+section{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: -200px;
+}
+
+section h1{
+    font-size: 55px;
+    animation:fadedown 1s ease ;
+    color: orange;
+    margin-top: 50px;
+
+}
+
+section p{
+    margin-top: 20px;
+    font-size: 20px;
+    color:#ddd;
+    animation:fadeup 1.5s ease ;
+
+}
+
+.btn{
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 35px;
+    background: orange;
+    color:#000;
+    border-radius: 40px;
+    text-decoration: none;
+    animation:zoom 2s infinite ;
+    font-weight: bold;
+
+}
+
+.btn:hover{
+    transform: scale(1.1);
+    background: #facc15; 
+    box-shadow: 0 0 10px black;    
+}
+
+.projects{
+    padding:80px 0;
+
+}
+
+.tittle{
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+
+.cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: -300px;
+    display: flex;
+    width: 1000px;
+
+}
+
+.card{
+    background: #1e293b;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .5s;
+    animation:appearlinear;
+    animation-timeline: view();
+    animation-range: entry 0 cover 40%;
+    width: 800px;
+}
+
+.card img{
+    width: 100%;
+    object-fit: cover;
+    height: 200px;
+}
+
+.card content{
+    padding: 20px;
+}
+
+.card h2{
+    margin-bottom: 10px;
+}
+
+.card :hover{
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px rgba(250,204,21,.4);
+}
+
+h2{
+    color: #facc15;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+@keyframes facedown{
+    from{
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeup{
+    from{
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes zoom{
+    0%,100%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(1.08);
+    }
+}
+
+@keyframes appearlinear{
+    from{
+        transform: translateY(80px);
+        opacity: 0;
+    }
+    to{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media(max-width:768px){
+    header{
+        padding: 15px 5%;
+        flex-direction: column;
+    }
+
+    .logo{
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .navbar{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .navbar a{
+        font-size:16px ;
+        margin-left:0 ;
+    }
+
+    section{
+        height:auto ;
+        margin-top: 120px;
+        padding: 60px 0;
+    }
+
+    section h1{
+        font-size: 35px;
+    }
+
+    section p{
+        font-size: 16px;
+    }
+
+    .btn{
+        padding: 12px 28px;
+        font-size:15px ;
+    }
+
+    .projects{
+        padding:60px 20px ;
+
+    }
+
+    .tittle{
+        font-size: 30px;
+
+    }
+
+    .cards{
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .card{
+        width: 100%;
+    }
+
+    .card img{
+        height: 180px;
+    }
+
+    h2{
+        font-size: 24px;
+    }
+}
+
+@media(min-width:769px)and(max-width:1024px){
+    .cards{
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    section{
+        margin-top: 80px;
+    }
+}
